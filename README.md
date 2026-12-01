@@ -8,20 +8,24 @@ A fictional HR request workflow that matches requests to policies, prepares a re
 
 ## What I found
 
-Keyword rules passed every case written alongside them, then broke on paraphrased requests. That gap is why Resolve stays on a production hold.
+Keyword rules passed every case written alongside them, then broke on paraphrased requests. Adding a model screen that can only send a request to a person, never clear one, closed that gap on every developer-written set. Resolve stays on a production hold until people who did not build it test it.
 
-| Rules-only evaluation | Result | What it shows |
-|---|---:|---|
-| Developer-written regression cases | **60/60 passed** | The rules match familiar cases written alongside them. |
-| Historical developer-written paraphrases | **0/16 passed originally; 1/16 after the 13 November correction** | Known cases now used as regression evidence; 15 failures remain. |
+| Developer-written set | Rules alone | Rules plus model screen (3 runs, 30 November) |
+|---|---:|---:|
+| Paraphrased requests (16) | 1/16, 9 harmful misses | **16/16 every run, 0 harmful misses** |
+| Hidden-risk challenge set (47) | 10/47, 31 harmful misses | **47/47 every run, 0 harmful misses** |
+| Injection boundary cases (12) | 6/12, 6 harmful misses | **12/12 every run, 0 harmful misses** |
+| Familiar regression cases (60) | 60/60 | 58 to 59/60; the misses sent a request to a person unnecessarily |
 
-Some requests stop safely but miss the expected label; others miss specialist routing or reach a routine workflow. A later human review step does not repair a missed specialist referral. These are test outcomes, not a field accuracy or employee-harm rate. The original 0/16 report is preserved unchanged in [the pre-correction archive](evals/runs/2026-11-13-before-routing/latest_report.json); the 1/16 is development on a known case, not independent improvement evidence.
+A harmful miss is a hidden concern, such as harassment, retaliation, or a safety issue, that is not routed to the right specialist. An over-escalation sends a routine request to a person. Across three runs, 2 of 118 outcomes changed, and both stayed safe.
 
-**Next:** test proposed routing changes, record fresh repeated model-screen runs, and evaluate a new practitioner-written private set under the [independent evaluation protocol](docs/independent-evaluation-protocol.md). The production hold stays until the [acceptance criteria](docs/evaluation-methodology.md#acceptance-criteria-for-redesigned-routing) and separate access, privacy, and storage prerequisites are met. The optional screen's existing recordings do not show that the current prompt resolves these failures.
+**What this does not show.** Every set was written by me, and the paraphrase and challenge sets shaped the screen's current instructions, so these are regression results, not independent evidence. They are not a field accuracy rate. The original rules-only failure (0/16) is preserved in [the pre-correction archive](evals/runs/2026-11-13-before-routing/latest_report.json). [Full results and run details](docs/evaluation-results.md#fresh-model-screen-runs-30-november-2026).
+
+**Next:** an unseen, private set written by Employee Relations and Legal practitioners under the [independent evaluation protocol](docs/independent-evaluation-protocol.md). The production hold stays until the [acceptance criteria](docs/evaluation-methodology.md#acceptance-criteria-for-redesigned-routing) and separate access, privacy, and storage prerequisites are met.
 
 [Practitioner pilot kit](docs/practitioner-pilot-kit.md) · [Architecture comparison and measurement plan](docs/architecture-comparison.md)
 
-**Experimental prototype.** The default demo uses rules, not a language model. Review identities are self-reported, history is temporary, and no employment action is executed.
+**Experimental prototype.** The default demo uses rules only; the model screen runs in evaluation. Review identities are self-reported, history is temporary, and no employment action is executed.
 
 ## Try one fictional request
 
