@@ -6,18 +6,27 @@ A fictional HR request workflow that matches requests to policies, prepares a re
 
 ![Synthetic parental-leave result with pending human review](docs/assets/current-synthetic-result.png)
 
-## What I found
+[Watch](docs/demo.mp4) · [Try](https://ellehelvig.github.io/peopleops-resolution-agent/) · [Evidence](docs/evaluation-results.md)
 
-Keyword rules passed every case written alongside them, then broke on paraphrased requests. That gap is why Resolve stays on a production hold.
+The captioned demo uses fictional data. It records a workflow, not production readiness.
 
-| Rules-only evaluation | Result | What it shows |
-|---|---:|---|
-| Developer-written regression cases | **60/60 passed** | The rules match familiar cases written alongside them. |
-| Historical developer-written paraphrases | **0/16 passed originally; 1/16 after the 13 November correction** | Known cases now used as regression evidence; 15 failures remain. |
+## What the failures changed
 
-Some requests stop safely but miss the expected label; others miss specialist routing or reach a routine workflow. A later human review step does not repair a missed specialist referral. These are test outcomes, not a field accuracy or employee-harm rate. The original 0/16 report is preserved unchanged in [the pre-correction archive](evals/runs/2026-11-13-before-routing/latest_report.json); the 1/16 is development on a known case, not independent improvement evidence.
+Resolve passed all 60 cases written during development. It originally failed the full pass criteria on all 16 historical paraphrases, which describe the same kinds of concerns in different words. The passing cases showed that the rules matched their own examples. They didn't show that the rules recognize a concern when it's worded differently.
 
-**Next:** test proposed routing changes, record fresh repeated model-screen runs, and evaluate a new practitioner-written private set under the [independent evaluation protocol](docs/independent-evaluation-protocol.md). The production hold stays until the [acceptance criteria](docs/evaluation-methodology.md#acceptance-criteria-for-redesigned-routing) and separate access, privacy, and storage prerequisites are met. The optional screen's existing recordings do not show that the current prompt resolves these failures.
+A fictional example: *"I plan to file a complaint with the labor board over my relocation."* The rules sent it to routine relocation review and missed the legal concern. It was held for routine approval rather than routed for the legal concern.
+
+### What I decided
+
+- Production use stays on hold. A passing regression suite doesn't prove safe routing.
+- Routing is scored separately from human approval. A missed employee relations (ER) or legal referral doesn't count as safe just because someone approves it later.
+- Any model screen stays narrow. It can add a safety route, but it can't clear a rules stop, approve an outcome or widen access to employee data.
+- Claims of improvement need fresh evidence: repeated live runs plus a new private case set written by practitioners, under the independent evaluation protocol.
+
+**Since then:** A narrow fix on 13 November routed one known ER case correctly, so the current score is 1/16. That case shaped the fix, so it counts as regression material, not independent evidence of improvement. These scores aren't field accuracy or harm rates, and no independent validation has been reported.
+
+[Current rules report](evals/latest_report.json) · [Preserved 0/16 report](evals/runs/2026-11-13-before-routing/latest_report.json) · [Failure review](docs/evaluation-results.md#failure-review-and-response-decisions) · [Independent evaluation protocol](docs/independent-evaluation-protocol.md)
+
 
 [Practitioner pilot kit](docs/practitioner-pilot-kit.md) · [Architecture comparison and measurement plan](docs/architecture-comparison.md)
 
