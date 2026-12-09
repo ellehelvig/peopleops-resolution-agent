@@ -1,14 +1,14 @@
 # Architecture comparison and measurement plan
 
-Reviewed 13 November 2026. Production use is withheld.
+Reviewed 13 November 2026; rules-plus-screen row updated 30 November 2026. Production use is withheld.
 
 | Approach | Available evidence | What remains unknown |
 |---|---|---|
 | Rules only | Current deterministic regression: 60/60 development cases, 1/16 known paraphrases. Original 0/16 preserved. | Independent routing coverage, multilingual performance, field burden. |
 | Model routing screen alone | Historical model route outputs exist, but the screen is not a policy-answering or approval system. No standalone workflow pass rate is claimed. | Fresh route-label precision/recall, false refusals, uncertainty, live cost and latency. |
-| Rules plus screen | Current offline replay of historical outputs: 55/60 development cases, 15/16 known paraphrases, 46/47 challenge cases. Current added boundary cases lack historical recordings. | Fresh performance with the current prompt, run variation, independent labels, live cost/latency, reviewer workload. |
+| Rules plus screen | Fresh runs, 30 November, current prompt, three repetitions: 58 to 59/60 development cases, 16/16 known paraphrases, 47/47 challenge cases, 12/12 boundary cases, 0 harmful misses. All sets are developer-written and tuned-on. See [results](evaluation-results.md#fresh-model-screen-runs-30-november-2026). | Independent labels, live cost/latency, reviewer workload. |
 
-A replay measures how current code consumes old outputs. It does not call a provider or measure current model behavior. Missing recordings must not be treated as observed model failures or successes. The [current replay report](../evals/screen_report.json) excludes the boundary set because it has no historical recordings. A direct replay command can produce fallback outcomes on that set; those are not model-quality observations.
+A replay measures how current code consumes old outputs. It does not call a provider or measure current model behavior. Missing recordings must not be treated as observed model failures or successes. The [current screen report](../evals/screen_report.json) and its recordings come from the 30 November run C, which includes the boundary set; CI replays those recordings.
 
 ## Prospective controlled comparison
 
