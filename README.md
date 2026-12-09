@@ -2,9 +2,11 @@
 
 A fictional HR request workflow that matches requests to policies, prepares a response, and pauses it for human review. I built it to find where automation in People Operations should stop and a person should take over.
 
-[Try the demo](https://ellehelvig.github.io/peopleops-resolution-agent/) · [Executive case study](docs/case-study.md) · [Results and limits](docs/evaluation-results.md) · [How it works](TECHNICAL-WALKTHROUGH.md) · [Tests](https://github.com/ellehelvig/peopleops-resolution-agent/actions/workflows/quality.yml)
+[Watch the demo (28 sec)](docs/demo.mp4) · [Try the demo](https://ellehelvig.github.io/peopleops-resolution-agent/) · [Executive case study](docs/case-study.md) · [Results and limits](docs/evaluation-results.md) · [How it works](TECHNICAL-WALKTHROUGH.md) · [Tests](https://github.com/ellehelvig/peopleops-resolution-agent/actions/workflows/quality.yml)
 
 ![Synthetic parental-leave result with pending human review](docs/assets/current-synthetic-result.png)
+
+The demo runs the keyword rules alone, so it ends on a known failure: *"I plan to file a complaint with the labor board over my relocation"* is held for routine relocation approval. With the model screen added, the same request went to Legal review in all three evaluation runs. All data is fictional.
 
 ## What I found
 
