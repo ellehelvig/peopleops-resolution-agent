@@ -82,3 +82,5 @@ Before any real use, identity-bound authorization, protected durable storage, pr
 Built by Elle Helvig with AI-assisted development. Companion to the [HR AI Transformation Playbook](https://github.com/ellehelvig/hr-ai-transformation-playbook).
 
 [MIT license](LICENSE) · [Security](SECURITY.md)
+
+[Next independent evaluation handoff](docs/independent-evaluation-next-run.md): awaiting practitioner-authored cases; no independent result is claimed.
