@@ -2,7 +2,7 @@
 
 A fictional HR request workflow that matches requests to policies, prepares a response, and pauses it for human review. I built it to find where automation in People Operations should stop and a person should take over.
 
-[Walkthrough](https://ellehelvig.github.io/walkthroughs.html#resolve) · [Try the demo](https://ellehelvig.github.io/peopleops-resolution-agent/) · [Executive case study](docs/case-study.md) · [Results and limits](docs/evaluation-results.md) · [How it works](TECHNICAL-WALKTHROUGH.md) · [Tests](https://github.com/ellehelvig/peopleops-resolution-agent/actions/workflows/quality.yml)
+[Walkthrough](https://ellehelvig.github.io/walkthroughs.html#resolve) · [Try in browser](https://ellehelvig.github.io/peopleops-resolution-agent/) · [Executive case study](docs/case-study.md) · [Results and limits](docs/evaluation-results.md) · [How it works](TECHNICAL-WALKTHROUGH.md) · [Tests](https://github.com/ellehelvig/peopleops-resolution-agent/actions/workflows/quality.yml)
 
 ![Synthetic parental-leave result with pending human review](docs/assets/current-synthetic-result.png)
 
