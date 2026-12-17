@@ -1,12 +1,20 @@
 # Resolve
 
+Independent portfolio work using fictional data. No measured business outcome or production-readiness claim.
+
 A fictional HR request workflow that matches requests to policies, prepares a response, and pauses it for human review. I built it to find where automation in People Operations should stop and a person should take over.
 
-[Walkthrough](https://ellehelvig.github.io/walkthroughs.html#resolve) · [Try the demo](https://ellehelvig.github.io/peopleops-resolution-agent/) · [Executive case study](docs/case-study.md) · [Results and limits](docs/evaluation-results.md) · [How it works](TECHNICAL-WALKTHROUGH.md) · [Tests](https://github.com/ellehelvig/peopleops-resolution-agent/actions/workflows/quality.yml)
+**For People Operations and HR transformation leaders:** routine-looking requests can contain a complaint or another concern that needs a specialist before an employee record is retrieved.
+
+**My decisions:** I defined the workflow and test questions, made the model screen escalation-only, and kept production use on hold when the evidence was not independent. Built by Elle Helvig with AI-assisted development.
+
+**What was tested:** the offline API, routing, review-state and evaluation contracts. See the [dated validation record](docs/portfolio-validation.md). Recorded model runs are replayed; they are not a new live-model or practitioner evaluation.
+
+[Walkthrough](https://ellehelvig.github.io/walkthroughs.html#resolve) · [Try in browser](https://ellehelvig.github.io/peopleops-resolution-agent/) · [Executive case study](docs/case-study.md) · [Results and limits](docs/evaluation-results.md) · [How it works](TECHNICAL-WALKTHROUGH.md) · [Tests](https://github.com/ellehelvig/peopleops-resolution-agent/actions/workflows/quality.yml)
 
 ![Synthetic parental-leave result with pending human review](docs/assets/current-synthetic-result.png)
 
-The browser demo runs the keyword rules alone. One known failure: *"I plan to file a complaint with the labor board over my relocation"* is held for routine relocation approval. With the model screen added, the same request went to Legal review in all three evaluation runs. All data is fictional.
+The browser demo runs the keyword rules alone. One known failure: *"I plan to file a complaint with the labor board over my relocation"* is treated as relocation requiring Mobility and Legal review, without recognizing the complaint itself before data access. With the model screen added, the same request went to Legal review in all three evaluation runs. All data is fictional.
 
 ## What I found
 
@@ -79,7 +87,7 @@ All people, cases, and policies are fictional. Candidate ranking, performance ra
 
 Before any real use, identity-bound authorization, protected durable storage, provider data-handling review, and independent specialist evaluation remain necessary. See [governance and risk](docs/governance-and-risk.md) and the [pilot plan](docs/pilot-plan.md).
 
-Built by Elle Helvig with AI-assisted development. Companion to the [HR AI Transformation Playbook](https://github.com/ellehelvig/hr-ai-transformation-playbook).
+Companion to the [HR AI Transformation Playbook](https://github.com/ellehelvig/hr-ai-transformation-playbook).
 
 [MIT license](LICENSE) · [Security](SECURITY.md)
 

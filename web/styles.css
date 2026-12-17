@@ -47,7 +47,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--
 .view { display: none; }
 .view.is-active { display: block; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-@media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } .tabs { margin-left: 0; width: 100%; } }
+@media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } .tabs { margin-left: 0; width: 100%; flex-wrap: wrap; } }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
 h2 { font-size: 17px; margin: 0 0 6px; }
 h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 18px 0 6px; }
