@@ -82,9 +82,9 @@ There used to be a fourth tool, `record_approval`, and `create_case` used to acc
 
 - **Unit and contract tests** (`tests/`): each workflow, each safety screen, the HTTP API including path traversal and size limits, the MCP tool surface, and a check that the committed evaluation report matches the code.
 - **Baseline evaluation** (`evals/dataset.py`, 60 cases): passes 60 of 60. Useful as regression protection: if a change breaks a known case, CI fails. Not evidence of generalization, because the cases and rules were written together.
-- **Held-out evaluation** (`evals/holdout.py`, 16 cases): passes 0 of 16. Each miss is labeled by consequence, so four unescalated concerns are not averaged together with five clarifying questions. Original historical result. Fixes are allowed; development use makes these regression cases.
+- **Held-out evaluation** (`evals/holdout.py`, 16 cases): the rules alone pass 1 of 16, up from 0 of 16 in the first run. Each miss is labeled by consequence, so four unescalated concerns are not averaged together with five clarifying questions. Original historical result. Fixes are allowed; development use makes these regression cases.
 
-Production use is withheld. The 0/16 result is not overall field accuracy. Any redesign needs a new unseen set covering hidden-risk requests, harmful misses, and excessive escalation, in addition to the regression suite. See [evaluation methodology](docs/evaluation-methodology.md#acceptance-criteria-for-redesigned-routing).
+Production use is withheld. Neither holdout result is an overall field accuracy. Any redesign needs a new unseen set covering hidden-risk requests, harmful misses, and excessive escalation, in addition to the regression suite. See [evaluation methodology](docs/evaluation-methodology.md#acceptance-criteria-for-redesigned-routing).
 
 ## What would change for production
 
@@ -103,7 +103,7 @@ Production use is withheld. The 0/16 result is not overall field accuracy. Any r
 
 **Why not just use an LLM for everything?** Because policy eligibility and case-state transitions need explicit, inspectable rules. Field allowlists are implemented; identity-bound authorization is still missing, so the prototype does not establish secure access or an authenticated approval. A model may help interpret language, but code checking a label’s format does not establish that its meaning is correct.
 
-**Your eval passes 100%. What does that prove?** Only that the rules still handle the cases they were written for. That is why the held-out set exists, and it passes 0 of 16.
+**Your eval passes 100%. What does that prove?** Only that the rules still handle the cases they were written for. That is why the held-out set exists, and the rules alone pass 1 of 16. The first run passed 0 of 16.
 
 **How do you know the model isn't making things up?** The current model layer does not draft the HR decision; it returns a constrained routing classification. Code validates the structured output, and consequential outcomes still depend on explicit policy logic and human approval. If model-generated replies are added later, each claim should be checked against the cited policy text.
 

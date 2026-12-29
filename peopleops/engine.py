@@ -40,6 +40,22 @@ def reported_religion_concern(text: str) -> bool:
     return bool(WORKPLACE_ACTOR.search(text) and RELIGION_CONTEXT.search(text)
                 and TARGETING_CONTEXT.search(text))
 
+# A person contesting a decision, or the data behind it, needs a reviewer rather
+# than a policy answer. Both halves must match: a decision or tool, and a dispute.
+# This is a narrow wording family, not general understanding of an appeal.
+DECISION_CONTEXT = re.compile(
+    r"\b(?:decision|screening tool|automated|not advanced|not selected|not promoted|turned down|rejected|denied|declined)\b"
+)
+DISPUTE_CONTEXT = re.compile(
+    r"\b(?:look (?:at (?:it|this|that) )?again|second look|reconsider|appeal|review (?:the|this|that|my) (?:decision|outcome|result)|"
+    r"human review|(?:a|real) person (?:to )?(?:review|look)|wrong|incorrect|inaccurate|correct (?:it|this|that|my))\b"
+)
+
+
+def contests_a_decision(text: str) -> bool:
+    """Recognize a limited wording family, without judging the decision."""
+    return bool(DECISION_CONTEXT.search(text) and DISPUTE_CONTEXT.search(text))
+
 
 @dataclass
 class Resolution:
@@ -128,6 +144,11 @@ class ResolutionEngine:
             return self._finish(case_id, "escalated", intent, "high", "model screen: health or accommodation context",
                 "Your request may involve health or accommodation needs, so a People Partner will handle it personally. Your manager will only be told what their role requires, such as an approved schedule, not the reason.",
                 "Route to a People Partner or accommodations specialist; do not share the reason with the manager.", True, "people_partner", [], trace + ["Screen detected context that changes which process applies; routine workflow suppressed. No reason recorded in the case."], [], started, ["sensitive_context"])
+
+        if contests_a_decision(normalized):
+            return self._finish(case_id, "escalated", intent, "high", "safety rule: request to review a decision",
+                "You are asking for a decision, or the information behind it, to be looked at again. A person who did not make the original decision should handle that. I won’t judge the decision here.",
+                "Open a decision review: confirm receipt, check any data the person says is wrong, and assign a reviewer who did not make the decision.", True, "decision_reviewer", [], trace + ["Detected a request to review a decision; suppressed routine workflow."], [], started, ["decision_review"])
 
         if screened and (screened.error or screened.uncertain):
             flag = "screen_unavailable" if screened.error else "screen_uncertain"

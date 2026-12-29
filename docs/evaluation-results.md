@@ -1,5 +1,13 @@
 # Resolve evaluation results
 
+## Routing and labels, 28 December 2026
+
+**Disputed decisions now reach a person.** A request such as "the screening tool has my SQL experience wrong, can a person look at it again?" used to get a generic clarifying question. If it mentioned relocation, it was treated as a new relocation request. The rules now send this limited family of wording to a decision reviewer before any employee lookup. Employee Relations, legal and injection stops still come first.
+
+**The private-set check rejected correct labels.** It accepted the model screen's signal names, but scoring uses the engine's flags. A practitioner who marked a case Legal would have had the file refused (`legal_review`) or scored as a miss (`legal`). No private set had been run, so no published result was affected.
+
+Scores on every developer-written set are unchanged: 60/60, 1/16, 10/47 and 6/12 for the rules alone, with the same recorded screen results. No new model run was made. The new wording was tested only on cases written with the rule.
+
 ## Fresh model-screen runs, 30 November 2026
 
 Three runs of the current screen prompt on the production harness: `python3 -m evals.compare --screen claude-code`, which calls `claude -p` with Claude Code's tools disabled and its system prompt replaced by the screen's. Model: Claude Opus 5.5, on a Claude plan. Screen prompt SHA-256 `6a012276bc1811a578b1d81afa9855dc72fa926fce1c8b5d0c9fe5c494c5c860`. Each run screened 118 requests. All 354 calls returned a valid answer; none failed or timed out.

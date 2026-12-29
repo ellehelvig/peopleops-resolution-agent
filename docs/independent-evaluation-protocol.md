@@ -1,7 +1,7 @@
 # Independent evaluation protocol, not an evaluation result
 
-Status: prepared, no independent practitioner set supplied or run. Owner: Elle
-appoints an HR/ER case author and a separate qualified reviewer; the implementer
+Status: prepared, no independent practitioner set supplied or run. Owner: the
+project lead appoints an HR/ER case author and a separate qualified reviewer; the implementer
 operates the frozen harness after data and any model spending are approved.
 
 ## Evidence that remains unchanged

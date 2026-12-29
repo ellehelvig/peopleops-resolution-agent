@@ -1,6 +1,6 @@
 # Architecture and tool specification
 
-See the single [request-path diagram](../README.md#architecture). This document describes the implemented prototype and separately identifies production design intentions.
+See the single [request-path diagram](../README.md#workflow-and-boundaries). This document describes the implemented prototype and separately identifies production design intentions.
 
 ## Current operating boundary
 
