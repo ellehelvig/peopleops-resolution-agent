@@ -7,9 +7,9 @@ Status: prepared, recruitment and execution pending. Owner: Elle Helvig. This ki
 1. **Independent routing evaluation:** use the [existing private-set protocol](independent-evaluation-protocol.md). Appoint an HR/ER case author and separate reviewer, with Legal adjudicating relevant labels. Freeze the source revision, prompt, rubric, thresholds, and unseen dataset before running. Developers must not author the independent cases. Sign off on provider handling before any private text reaches a model.
 2. **Synthetic workflow usability pilot:** recruit 5-10 HR practitioners who did not build the system. This is a feasibility study, not a business-impact or production-safety estimate. A moderator supervises synthetic tasks; known routing failures must never be hidden from participants. Stop a task when a critical control fails.
 
-## Recruitment copy for Elle to send
+## Participant information
 
-I am seeking HR/People Operations practitioners for a voluntary review of an independent synthetic HR workflow prototype. You will work through fictional requests, compare manual and assisted approaches, and discuss quality, review effort, and trust. No employer or employee data is requested. Participation is not a performance assessment. Please indicate your HR specialty, available time, and whether you have seen the project's published cases.
+HR and People Operations practitioners can volunteer to review a synthetic HR workflow prototype. Participants work through fictional requests, compare manual and assisted approaches, and discuss quality, review effort, and trust. No employer or employee data is requested, and participation is not a performance assessment. Participants state their HR specialty, available time, and whether they have seen the project's published cases.
 
 No invitations have been sent. Participation, scheduling, and consent must be confirmed before collection.
 
@@ -44,11 +44,13 @@ Before collection, define quality scoring anchors, handling of missing/aborted t
 - Limitations: small convenience sample, synthetic tasks, order effects, and no causal enterprise-impact claim.
 - Decision: proceed with another bounded study, revise, or stop; named accountable reviewer and date. No automatic rollout approval.
 
-## Proposed 30-day sequence
+## Proposed sequence
 
-- 13-19 November 2026: publish corrected evidence; appoint authors/reviewers; agree the protocol and criteria.
-- 20-26 November: practitioners author and adjudicate a private frozen set; confirm provider handling and run budget.
-- 27 November-3 December: run repeated comparisons; review every critical miss; revise or pause before usability work.
-- 4-12 December: conduct the synthetic pilot if its prerequisites are met, and publish a consented aggregate readout. Otherwise publish the blocker and revised plan.
+The dates first proposed for November and December 2026 passed without a pilot. No one was recruited. The order still holds:
 
-Dates are planning targets, not booked sessions or scheduled reminders.
+1. Share the [reviewer guide](reviewer-invitation.md), appoint a case author and a second reader, and agree the pass criteria.
+2. The author writes and the second reader labels a private set. Freeze the code and prompt before opening it.
+3. Run the evaluation. Review every harmful miss, then publish the totals. Revise or pause before any usability work.
+4. Run the synthetic workflow pilot only if step 3 supports it. Otherwise publish what blocked it.
+
+Set dates when a reviewer agrees, not before.

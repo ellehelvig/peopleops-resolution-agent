@@ -8,15 +8,15 @@ A People Operations workflow can identify an HR topic and still miss the reason 
 
 A fictional example: *"I plan to file a complaint with the labor board over my relocation."* Keyword rules read this as a relocation request and held it for routine approval. The legal concern never reached Legal.
 
-## My contribution
+## Contribution
 
-I framed the HR workflow, defined data and decision boundaries, designed the evaluation and release criteria, and built the prototype with AI-assisted development. The browser experience uses rules and fixed responses. An optional model screen is a separate routing experiment.
+Elle Helvig framed the HR workflow, set the data and decision boundaries, and defined the evaluation and release criteria. The browser experience uses rules and fixed responses. An optional model screen is a separate routing experiment.
 
 ## What the evidence showed
 
 **The rules alone matched their own examples and little else.** They passed 60 familiar development cases, then failed every complete pass condition on 16 developer-written paraphrases of the same concerns. A narrow fix on 13 November brought that to 1/16.
 
-**What I decided after the failure:**
+**Decisions after the failure:**
 
 - Keep production use on hold. A passing regression suite does not prove safe routing.
 - Score routing separately from human approval. A missed Employee Relations or Legal referral does not count as safe because someone approves it later.
@@ -36,7 +36,7 @@ The labor-board request went to Legal review in every run. The few remaining mis
 
 ## Decision and next evidence
 
-Production use stays on hold. I wrote every test set, and the paraphrase and challenge sets shaped the screen's current instructions, so these are regression results, not independent evidence or a field accuracy rate.
+Production use stays on hold. The developer wrote every test set, and the paraphrase and challenge sets shaped the screen's current instructions, so these are regression results, not independent evidence or a field accuracy rate.
 
 Before reconsidering routing, the next steps are an unseen, private case set written by Employee Relations and Legal practitioners, with adjudicated specialist labels, and then a small synthetic practitioner pilot measuring total work, quality, review burden, and trust.
 

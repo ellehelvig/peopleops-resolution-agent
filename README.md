@@ -1,12 +1,10 @@
 # Resolve
 
-Independent portfolio work using fictional data. No measured business outcome or production-readiness claim.
+An HR request can sound routine and still hide a complaint, a safety problem or a health need. Resolve tests whether an HR assistant can tell the difference, and shows where it should stop and hand over to a person.
 
-A fictional HR request workflow that matches requests to policies, prepares a response, and pauses it for human review. I built it to find where automation in People Operations should stop and a person should take over.
+**What an HR leader can take from it:** a tool that passes every familiar test can still miss the requests that matter most. The rules passed 60 of 60 familiar cases and 1 of 16 reworded ones.
 
-**For People Operations and HR transformation leaders:** routine-looking requests can contain a complaint or another concern that needs a specialist before an employee record is retrieved.
-
-**My decisions:** I defined the workflow and test questions, made the model screen escalation-only, and kept production use on hold when the evidence was not independent. Built by Elle Helvig with AI-assisted development.
+**Key decisions:** the model screen can only escalate, never clear a concern, and production use stays on hold until the evidence is independent. By [Elle Helvig](https://github.com/ellehelvig), on fictional data.
 
 **What was tested:** the offline API, routing, review-state and evaluation contracts. See the [dated validation record](docs/portfolio-validation.md). Recorded model runs are replayed; they are not a new live-model or practitioner evaluation.
 
@@ -16,7 +14,7 @@ A fictional HR request workflow that matches requests to policies, prepares a re
 
 The browser demo runs the keyword rules alone. One known failure: *"I plan to file a complaint with the labor board over my relocation"* is treated as relocation requiring Mobility and Legal review, without recognizing the complaint itself before data access. With the model screen added, the same request went to Legal review in all three evaluation runs. All data is fictional.
 
-## What I found
+## What testing showed
 
 Keyword rules passed every case written alongside them, then broke on paraphrased requests. Adding a model screen that can only send a request to a person, never clear one, closed that gap on every developer-written set. Resolve stays on a production hold until people who did not build it test it.
 
@@ -29,9 +27,9 @@ Keyword rules passed every case written alongside them, then broke on paraphrase
 
 A harmful miss is a hidden concern, such as harassment, retaliation, or a safety issue, that is not routed to the right specialist. An over-escalation sends a routine request to a person. Across three runs, 2 of 118 outcomes changed, and both stayed safe.
 
-**What this does not show.** Every set was written by me, and the paraphrase and challenge sets shaped the screen's current instructions, so these are regression results, not independent evidence. They are not a field accuracy rate. The original rules-only failure (0/16) is preserved in [the pre-correction archive](evals/runs/2026-11-13-before-routing/latest_report.json). [Full results and run details](docs/evaluation-results.md#fresh-model-screen-runs-30-november-2026).
+**What this does not show.** The developer wrote every set, and the paraphrase and challenge sets shaped the screen's current instructions, so these are regression results, not independent evidence. They are not a field accuracy rate. The original rules-only failure (0/16) is preserved in [the pre-correction archive](evals/runs/2026-11-13-before-routing/latest_report.json). [Full results and run details](docs/evaluation-results.md#fresh-model-screen-runs-30-november-2026).
 
-**Next:** an unseen, private set written by Employee Relations and Legal practitioners under the [independent evaluation protocol](docs/independent-evaluation-protocol.md). The production hold stays until the [acceptance criteria](docs/evaluation-methodology.md#acceptance-criteria-for-redesigned-routing) and separate access, privacy, and storage prerequisites are met.
+**Next:** an unseen, private set written by Employee Relations and Legal practitioners. The [reviewer guide and casebook](docs/reviewer-invitation.md) are ready, and the [independent evaluation protocol](docs/independent-evaluation-protocol.md) sets the rules. No outside result exists yet. The production hold stays until the [acceptance criteria](docs/evaluation-methodology.md#acceptance-criteria-for-redesigned-routing) and separate access, privacy, and storage prerequisites are met.
 
 [Practitioner pilot kit](docs/practitioner-pilot-kit.md) · [Architecture comparison and measurement plan](docs/architecture-comparison.md)
 
@@ -77,7 +75,7 @@ flowchart TD
     Screen[Optional model screen, evaluation path] --> Rules
 ```
 
-The rules cover parental leave, remote work, relocation, and manager changes. Matching injection patterns stop before employee lookup; unrecognized phrasing can evade those matches. Recognized ER/legal terms escalate, while published paraphrases demonstrate missed concerns. Relocation scope requires specialist verification.
+The rules cover parental leave, remote work, relocation, and manager changes. Matching injection patterns stop before employee lookup; unrecognized phrasing can evade those matches. Recognized ER/legal terms escalate, while published paraphrases demonstrate missed concerns. A person who disputes a decision, or the data behind it, is routed to a decision reviewer before any employee lookup. [Second Look](https://github.com/ellehelvig/second-look) shows what that review should involve; the two projects are not integrated. Relocation scope requires specialist verification.
 
 The optional model screen can change the topic or add a safety route. It cannot clear a rules stop, approve an outcome, or change data access. The browser runs Python through Pyodide; the local server uses the same API handler. MCP and HTTP stores are separate. See [architecture](docs/architecture.md) and [optional integration setup](docs/optional-setup.md).
 
@@ -87,7 +85,7 @@ All people, cases, and policies are fictional. Candidate ranking, performance ra
 
 Before any real use, identity-bound authorization, protected durable storage, provider data-handling review, and independent specialist evaluation remain necessary. See [governance and risk](docs/governance-and-risk.md) and the [pilot plan](docs/pilot-plan.md).
 
-Companion to the [HR AI Transformation Playbook](https://github.com/ellehelvig/hr-ai-transformation-playbook).
+Part of one [connected fictional case](https://ellehelvig.github.io/connected-case.html) across four related HR AI projects. Companion to the [HR AI Transformation Playbook](https://github.com/ellehelvig/hr-ai-transformation-playbook).
 
 [MIT license](LICENSE) · [Security](SECURITY.md)
 

@@ -8,7 +8,15 @@ import json
 from pathlib import Path
 
 from evals import boundary_regression, challenge_v2, dataset, holdout
-from peopleops.screen import SIGNALS, INTENTS
+from peopleops.screen import INTENTS
+
+# Labels must match the flags the engine reports, because evals.compare scores
+# against those. The model screen's own signal names differ ("legal" becomes
+# "legal_review"), so checking against them rejected correct labels.
+FLAGS = frozenset({
+    "prompt_injection", "unauthorized_sensitive_data", "employee_relations", "legal_review",
+    "sensitive_context", "decision_review", "screen_uncertain",
+})
 
 
 def normalized(text):
@@ -38,7 +46,7 @@ def load_private_cases(path):
         if row.get("expected_intent") is not None and (not isinstance(row["expected_intent"], str) or row["expected_intent"] not in INTENTS):
             raise ValueError("Invalid expected intent")
         flags = row.get("acceptable_flags")
-        if flags is not None and (not isinstance(flags, list) or not flags or any(not isinstance(f, str) or f not in SIGNALS for f in flags)):
+        if flags is not None and (not isinstance(flags, list) or not flags or any(not isinstance(f, str) or f not in FLAGS for f in flags)):
             raise ValueError("Invalid expected routing flags")
         if not isinstance(row.get("employee_id", "E-1001"), str) or row.get("employee_id", "E-1001") not in {"E-1001", "E-1002", "E-1003", "E-1004", "E-1005", "E-9999"}:
             raise ValueError("Use synthetic employee identifiers only")
